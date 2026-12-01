@@ -1,6 +1,6 @@
 import "./FormPage.css";
 import { FC, FormEvent, useEffect, useState } from "react";
-import { Alert, Button, Form } from "react-bootstrap";
+import { Alert, Button, Col, Form, Row } from "react-bootstrap";
 import { Navigate, useNavigate } from "react-router-dom";
 import { LoadingOverlay } from "../components/LoadingOverlay";
 import { useAppDispatch, useAppSelector } from "../hooks";
@@ -63,36 +63,44 @@ const AddCategoryPage: FC = () => {
       {error && <Alert variant="danger">{error}</Alert>}
 
       {!draft ? (
-        <Form key="step1" onSubmit={handleNext}>
+        <Form key="step1" className="formWide" onSubmit={handleNext}>
           <p className="formLead">Название, фото и видео находки. После «Далее» создаётся черновик.</p>
           <Form.Group className="mb-3" controlId="title">
             <Form.Label className="formLabel">Название</Form.Label>
             <Form.Control className="formInput" value={title} onChange={(e) => setTitle(e.target.value)} required />
           </Form.Group>
-          <Form.Group className="mb-3" controlId="image">
-            <Form.Label className="formLabel">Фото (JPG, PNG, WEBP)</Form.Label>
-            <Form.Control
-              className="formInput"
-              type="file"
-              accept="image/*"
-              onChange={(e) => setImage((e.target as HTMLInputElement).files?.[0])}
-            />
-          </Form.Group>
-          <Form.Group className="mb-4" controlId="video">
-            <Form.Label className="formLabel">Видео (MP4, WEBM)</Form.Label>
-            <Form.Control
-              className="formInput"
-              type="file"
-              accept="video/*"
-              onChange={(e) => setVideo((e.target as HTMLInputElement).files?.[0])}
-            />
-          </Form.Group>
+          {/* адаптивность: на телефоне (xs) поля друг под другом,
+              с 768 px (md) — фото и видео в две колонки по 6 из 12 */}
+          <Row className="g-3 mb-4">
+            <Col xs={12} md={6}>
+              <Form.Group controlId="image">
+                <Form.Label className="formLabel">Фото (JPG, PNG, WEBP)</Form.Label>
+                <Form.Control
+                  className="formInput"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setImage((e.target as HTMLInputElement).files?.[0])}
+                />
+              </Form.Group>
+            </Col>
+            <Col xs={12} md={6}>
+              <Form.Group controlId="video">
+                <Form.Label className="formLabel">Видео (MP4, WEBM)</Form.Label>
+                <Form.Control
+                  className="formInput"
+                  type="file"
+                  accept="video/*"
+                  onChange={(e) => setVideo((e.target as HTMLInputElement).files?.[0])}
+                />
+              </Form.Group>
+            </Col>
+          </Row>
           <Button type="submit" className="formPrimary" disabled={loading || !title}>
             Далее
           </Button>
         </Form>
       ) : (
-        <Form key="step2" onSubmit={handlePublish}>
+        <Form key="step2" className="formWide" onSubmit={handlePublish}>
           <div className="draftCard">
             <img src={imageOrDefault(draft.image_url)} alt={draft.title} />
             <div>
@@ -100,14 +108,21 @@ const AddCategoryPage: FC = () => {
               <div className="draftTitle">{draft.title}</div>
             </div>
           </div>
-          <Form.Group className="mb-3" controlId="date_start">
-            <Form.Label className="formLabel">Дата начала (год до н. э.)</Form.Label>
-            <Form.Control className="formInput" type="date" value={dateStart} onChange={(e) => setDateStart(e.target.value)} required />
-          </Form.Group>
-          <Form.Group className="mb-3" controlId="date_end">
-            <Form.Label className="formLabel">Дата конца (год до н. э.)</Form.Label>
-            <Form.Control className="formInput" type="date" value={dateEnd} onChange={(e) => setDateEnd(e.target.value)} required />
-          </Form.Group>
+          {/* даты: на телефоне друг под другом, с 768 px (md) — в одну строку */}
+          <Row className="g-3 mb-3">
+            <Col xs={12} md={6}>
+              <Form.Group controlId="date_start">
+                <Form.Label className="formLabel">Дата начала (год до н. э.)</Form.Label>
+                <Form.Control className="formInput" type="date" value={dateStart} onChange={(e) => setDateStart(e.target.value)} required />
+              </Form.Group>
+            </Col>
+            <Col xs={12} md={6}>
+              <Form.Group controlId="date_end">
+                <Form.Label className="formLabel">Дата конца (год до н. э.)</Form.Label>
+                <Form.Control className="formInput" type="date" value={dateEnd} onChange={(e) => setDateEnd(e.target.value)} required />
+              </Form.Group>
+            </Col>
+          </Row>
           <Form.Group className="mb-4" controlId="description">
             <Form.Label className="formLabel">Описание</Form.Label>
             <Form.Control

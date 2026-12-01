@@ -13,6 +13,7 @@
   transform: translateY(-2px);
 }
 
+/* фото карточки: пропорции 4:5, ширина = ширине колонки сетки */
 .categoryCardMedia {
   aspect-ratio: 4 / 5;
   overflow: hidden;
@@ -66,4 +67,43 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
+}
+
+.categoryCardMore.btn {
+  align-self: flex-start;
+  margin: -4px 0 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.categoryCardMore.btn:hover {
+  color: #8a6f00;
+}
+
+/* ===== Адаптивность карточки =====
+   телефон (< 768 px): ширина карточки ≈ 160–200 px, шрифт названия 14 px;
+   md и шире: ширина карточки ≈ 200–220 px, шрифт 15 px, внутренние поля 14 px;
+   xl (≥ 1200 px): шрифт названия 16 px. */
+@media (min-width: 768px) {
+  .categoryCardBody.card-body {
+    padding: 14px 14px 12px;
+  }
+
+  .categoryCardTitle.card-title {
+    font-size: 15px;
+  }
+
+  .categoryCardFoot {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .categoryCardTitle.card-title {
+    font-size: 16px;
+  }
 }

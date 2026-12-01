@@ -10,7 +10,7 @@ interface CategoryCardProps {
   period: string | null;
   likes: number;
   onClick: () => void;
-  onDelete?: () => void; // есть только у своих категорий создателя
+  onDelete?: () => void; // есть только у своих категорий историка
 }
 
 // Если файл по ссылке не загрузился (MinIO не запущен, файла нет) —
@@ -35,6 +35,16 @@ export const CategoryCard: FC<CategoryCardProps> = ({ title, imageUrl, period, l
     </div>
     <Card.Body className="categoryCardBody">
       <Card.Title className="categoryCardTitle">{title}</Card.Title>
+      <Button
+        variant="link"
+        className="categoryCardMore"
+        onClick={(event) => {
+          event.stopPropagation();
+          onClick(); // открыть категорию в ленте
+        }}
+      >
+        Подробнее
+      </Button>
       <div className="categoryCardFoot">
         <span className="categoryCardLikes">&#9825; {likes}</span>
         <span className="categoryCardPeriod">{period ?? "даты не указаны"}</span>

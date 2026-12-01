@@ -12,6 +12,9 @@
 |---|---|---|
 | ЛР5 | [`guest-spa-mock`](../../tree/guest-spa-mock) | лента и плитка для гостя, mock-данные, изображение и видео по умолчанию |
 | ЛР6 | [`redux-auth-codegen`](../../tree/redux-auth-codegen) | Redux Toolkit, redux-thunk, кодогенерация API (axios), вход/выход, добавление и публикация, удаление своих категорий, лайки |
+| ЛР7 | [`pwa-pages-https`](../../tree/pwa-pages-https) | адаптивность трёх страниц, PWA, развёртывание на GitHub Pages (mock), HTTPS и доступ с телефона по IP |
+
+**GitHub Pages (только mock):** <https://umidjaaan.github.io/amphora-frontend/>
 
 ## Стек
 
@@ -25,6 +28,9 @@
 | redux-thunk (`createAsyncThunk`) | запросы к домену `import_categories` |
 | axios | HTTP-клиент; вход и выход — напрямую через axios |
 | swagger-typescript-api | кодогенерация клиента API из Swagger веб-сервиса → `src/api/Api.ts` |
+| vite-plugin-pwa | `manifest.webmanifest` и service worker (Workbox) — установка как PWA и работа без сети |
+| gh-pages | публикация папки `dist` в ветку `gh-pages` (GitHub Pages) |
+| mkcert | локальные сертификаты для HTTPS dev-сервера |
 
 React Context не используется.
 
@@ -33,13 +39,66 @@ React Context не используется.
 ```shell
 npm install
 npm run generate-api   # нужен запущенный веб-сервис: берёт http://localhost:8080/swagger/doc.json
-npm run dev            # http://localhost:3000
+npm run dev            # https://localhost:3000 (с сертификатами, см. ЛР7) или http://localhost:3000
 ```
 
 * **Без веб-сервиса** гость видит карточки из mock-объектов (`src/modules/mock.ts`),
   в шапке — метка «mock-данные».
 * **С веб-сервисом** данные приходят из PostgreSQL, фото и видео — из MinIO через
   прокси `/import-categories`; метка «веб-сервис».
+
+## ЛР7: адаптивность, PWA, GitHub Pages, HTTPS
+
+### GitHub Pages (только mock)
+
+```shell
+npm run deploy   # сборка в режиме pages (base /amphora-frontend/) и публикация dist в ветку gh-pages
+```
+
+В настройках репозитория **Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**.
+Адрес: <https://umidjaaan.github.io/amphora-frontend/>. В режиме `pages` (`src/modules/target.ts`,
+`IS_PAGES`) запросов к бэкенду нет — плитка и лента берут данные из mock-объектов, вход недоступен.
+Роутер получает `basename` из `import.meta.env.BASE_URL`, файлы из `public/` — через `withBase()`.
+`scripts/spa-404.mjs` копирует `index.html` в `404.html`, чтобы прямые ссылки на страницы работали.
+
+### PWA
+
+`vite-plugin-pwa` (`vite.config.ts`): манифест (название «Амфора», иконки `pwa-192x192.png`,
+`pwa-512x512.png`, `display: standalone`) и service worker Workbox, который кэширует сборку,
+mock-фото и видео. Регистрация — `registerSW()` в `src/main.tsx`. На телефоне: открыть сайт
+Pages → меню браузера → «Добавить на главный экран» / «Установить приложение».
+
+### HTTPS и доступ с телефона
+
+```shell
+npm install -g mkcert
+mkcert create-ca                                              # ca.key, ca.crt — свой центр сертификации
+mkcert create-cert --domains localhost,127.0.0.1,192.168.1.5  # cert.key, cert.crt (вместо 192.168.1.5 — IP ноутбука из ipconfig)
+npm run dev                                                    # https://localhost:3000 и https://192.168.1.5:3000
+```
+
+Если в корне есть `cert.key` и `cert.crt`, dev-сервер Vite (Node.js) запускается по **HTTPS**;
+`host: true` открывает его в локальной сети. Телефон и ноутбук — в одной Wi-Fi сети; на телефоне
+открывается `https://<IP ноутбука>:3000`, а запросы `/api` и `/import-categories` dev-сервер
+как **реверс-прокси** передаёт на веб-сервис `localhost:8080` и MinIO `localhost:9000` ноутбука.
+Ключи (`*.key`, `*.crt`) в git не попадают.
+
+### Адаптивность
+
+Точки перелома — как у Bootstrap: `sm` 576, `md` 768, `lg` 992, `xl` 1200 px.
+
+| Ширина экрана | Колонка приложения (`--screen`) | Плитка: карточек в ряд | Лента | Формы |
+|---|---|---|---|---|
+| < 576 px (телефон) | весь экран | 2 (`xs={2}`), отступ 16 px | видео на весь экран, текст поверх | на всю ширину |
+| 576–767 px | весь экран | 3 (`sm={3}`) | то же | на всю ширину |
+| 768–991 px (планшет) | 720 px | 3 (`md={3}`), отступ 24 px | видео 58 % слева, описание 42 % справа | вход 420 px; добавление 720 px, поля в 2 колонки |
+| 992–1199 px | 960 px | 4 (`lg={4}`) | то же | то же |
+| ≥ 1200 px | 1140 px | 5 (`xl={5}`) | то же, заголовок 36 px | то же |
+
+Где в коде: `src/AppLayout.css` (ширина колонки), `src/pages/TilesPage.tsx` (`Row xs sm md lg xl`),
+`src/components/CategoryCard.css` (фото 4:5, шрифт названия 14/15/16 px),
+`src/pages/FeedPage.css` (две колонки ленты), `src/pages/FormPage.css` и
+`src/pages/AddCategoryPage.tsx` (`Col xs={12} md={6}`).
 
 ## Страницы
 
@@ -128,3 +187,10 @@ src/
 | `useState` | страницы | поля форм, раскрытие описания |
 | `useEffect` | страницы | загрузка данных при открытии и при смене фильтра, ид, пользователя |
 | `useNavigate`, `useParams`, `useLocation` | страницы, `TabBar` | переходы, ид из адреса, активный пункт панели |
+
+## Deployment-диаграмма
+
+[docs/deployment.png](docs/deployment.png), исходник — [docs/deployment.drawio](docs/deployment.drawio):
+iPhone 192.168.0.136 (Safari / PWA) → GitHub Pages (HTTPS, mock) и → ноутбук 192.168.0.170 (HTTPS :3000);
+Node.js — Vite HTTPS-сервер (реверс-прокси и статика); Golang — веб-сервис :8080 (WEB API);
+Docker — MinIO :9000, PostgreSQL :5433, Redis :6379.

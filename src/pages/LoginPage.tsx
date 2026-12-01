@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { LoadingOverlay } from "../components/LoadingOverlay";
 import { useAppDispatch } from "../hooks";
 import { errorMessage, loginRequest, registerRequest } from "../modules/auth";
+import { IS_PAGES } from "../modules/target";
 import { setAuthToken } from "../modules/token";
 import { setUser } from "../slices/userSlice";
 import { ROUTES } from "../Routes";
@@ -58,7 +59,15 @@ const LoginPage: FC = () => {
       <h1 className="formTitle">Вход</h1>
       <p className="formLead">Войдите, чтобы добавлять категории импорта, удалять свои категории и ставить лайки.</p>
 
-      <Form onSubmit={handleSubmit}>
+      {/* на GitHub Pages нет бэкенда — вход недоступен, работают только mock-данные */}
+      {IS_PAGES && (
+        <Alert variant="warning">
+          Это версия на GitHub Pages: бэкенда здесь нет, приложение работает только с mock-данными.
+          Вход доступен при запуске на ноутбуке.
+        </Alert>
+      )}
+
+      <Form className="formNarrow" onSubmit={handleSubmit}>
         <Form.Group className="mb-3" controlId="login">
           <Form.Label className="formLabel">Логин</Form.Label>
           <Form.Control
@@ -83,10 +92,10 @@ const LoginPage: FC = () => {
 
         {error && <Alert variant="danger">{error}</Alert>}
 
-        <Button type="submit" className="formPrimary" disabled={loading}>
+        <Button type="submit" className="formPrimary" disabled={loading || IS_PAGES}>
           Войти
         </Button>
-        <Button variant="link" className="formSecondary" disabled={loading || !login || !password} onClick={handleRegister}>
+        <Button variant="link" className="formSecondary" disabled={loading || IS_PAGES || !login || !password} onClick={handleRegister}>
           Зарегистрироваться
         </Button>
       </Form>

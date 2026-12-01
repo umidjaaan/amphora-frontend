@@ -5,6 +5,7 @@ import { createAsyncThunk, createSlice, isFulfilled, isPending, isRejected, Payl
 import axios from "axios";
 import { api } from "../api";
 import { feedFromMock, listFromMock } from "../modules/mock";
+import { IS_PAGES } from "../modules/target";
 import type { DataSource, Draft, FeedItem, ImportCategory } from "../modules/types";
 import type { RootState } from "../store";
 
@@ -43,6 +44,8 @@ export const fetchImportCategories = createAsyncThunk<
 >("importCategories/fetchImportCategories", async (_, { getState, rejectWithValue }) => {
   const { importCategories, user } = getState();
   const dateStart = importCategories.dateStart;
+  // GitHub Pages: бэкенда нет — сразу mock-объекты
+  if (IS_PAGES) return { items: listFromMock(dateStart), source: "mock" };
   try {
     const response = await api.importCategories.getImportCategories(dateStart ? { date_start: dateStart } : {});
     return { items: response.data.data as unknown as ImportCategory[], source: "server" };
@@ -58,6 +61,7 @@ export const fetchFeedItem = createAsyncThunk<
   number | undefined,
   { state: RootState; rejectValue: string }
 >("importCategories/fetchFeedItem", async (id, { getState, rejectWithValue }) => {
+  if (IS_PAGES) return { item: feedFromMock(id), source: "mock" };
   try {
     const response = await api.importCategories.getFeed(id ? { id } : {});
     return { item: response.data.data as unknown as FeedItem, source: "server" };

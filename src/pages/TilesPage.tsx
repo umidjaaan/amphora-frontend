@@ -11,7 +11,7 @@ import { deleteImportCategory, fetchImportCategories, setDateStart } from "../sl
 import { ROUTES } from "../Routes";
 
 // TilesPage — страница «Плитка»: опубликованные категории импорта карточками
-// в две колонки и фильтр по дате начала. Фильтр хранится в Redux, поэтому
+// и фильтр по дате начала. Фильтр хранится в Redux, поэтому
 // сохраняется при переходах между страницами и сбрасывается при выходе.
 const TilesPage: FC = () => {
   const dispatch = useAppDispatch();
@@ -66,7 +66,14 @@ const TilesPage: FC = () => {
         </p>
       )}
 
-      <Row xs={2} className="g-3">
+      {/* Адаптивная сетка карточек (Bootstrap Row, 12 колонок):
+          xs  < 576 px  — 2 карточки в ряд (телефон);
+          sm  ≥ 576 px  — 3 карточки;
+          md  ≥ 768 px  — 3 карточки (колонка приложения 720 px);
+          lg  ≥ 992 px  — 4 карточки (колонка 960 px);
+          xl  ≥ 1200 px — 5 карточек (колонка 1140 px).
+          Отступ между карточками g-3 = 1rem (16 px), md и шире — g-4 = 1.5rem. */}
+      <Row xs={2} sm={3} md={3} lg={4} xl={5} className="g-3 g-md-4 tilesGrid">
         {list.map((item) => (
           <Col key={item.id}>
             <CategoryCard
@@ -74,7 +81,7 @@ const TilesPage: FC = () => {
               imageUrl={item.image_url}
               period={item.period}
               likes={item.likes}
-              onClick={() => navigate(`${ROUTES.FEED}/${item.id}`)}
+              onClick={() => navigate(`${ROUTES.FEED}/${item.id}`)} // «Подробнее» — категория в ленте
               onDelete={
                 isAuthenticated && item.is_creator === 1
                   ? () => dispatch(deleteImportCategory(item.id))

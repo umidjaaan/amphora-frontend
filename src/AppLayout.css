@@ -10,7 +10,7 @@
   --radius-card: 20px;
   --radius-field: 10px;
   --tabbar-h: 74px;
-  --screen: 430px;
+  --screen: 100%; /* ширина колонки приложения (меняется в @media ниже) */
   --fast: 0.2s ease;
 }
 
@@ -27,6 +27,7 @@ body {
   flex-direction: column;
   max-width: var(--screen);
   height: 100vh;
+  height: 100dvh; /* на телефоне — без учёта адресной строки браузера */
   margin: 0 auto;
   overflow: hidden;
   background: var(--shell);
@@ -55,11 +56,33 @@ body {
   border-bottom: 1px solid rgba(232, 232, 225, 0.12);
 }
 
-@media (min-width: 620px) {
+/* ===== Адаптивность каркаса =====
+   Точки перелома — как у Bootstrap (sm 576, md 768, lg 992, xl 1200 px).
+   < 768 px  (телефон)        — приложение на весь экран;
+   768–991   (планшет, md)     — колонка 720 px с рамкой;
+   992–1199  (ноутбук, lg)     — колонка 960 px;
+   ≥ 1200    (монитор, xl)     — колонка 1140 px. */
+@media (min-width: 768px) {
+  :root {
+    --screen: 720px;
+  }
+
   .appShell {
     height: calc(100vh - 40px);
     margin: 20px auto;
     border-radius: 28px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --screen: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --screen: 1140px;
   }
 }

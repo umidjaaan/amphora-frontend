@@ -30,3 +30,30 @@
   font-size: 14px;
   color: var(--sand);
 }
+
+/* ===== Адаптивность плитки ===== */
+@media (min-width: 768px) {
+  .tilesPage {
+    padding: 0 28px 32px; /* поля страницы 28 px вместо 16 */
+  }
+
+  .tilesTitle {
+    font-size: 32px;
+  }
+
+  .tilesLead {
+    max-width: 560px;
+    font-size: 15px;
+  }
+
+  /* фильтр не растягивается на всю ширину */
+  .tilesPage .dateFilter {
+    max-width: 480px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .tilesTitle {
+    font-size: 36px;
+  }
+}

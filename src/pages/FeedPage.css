@@ -158,3 +158,64 @@
 .railActionLiked {
   color: var(--yellow);
 }
+
+/* ===== Адаптивность ленты =====
+   телефон (< 768 px): видео на весь экран, текст поверх видео;
+   md и шире (≥ 768 px): две колонки — видео слева 58 %, описание справа 42 %,
+   описание показывается полностью (без кнопки «Ещё»). */
+@media (min-width: 768px) {
+  .feedVideo,
+  .feedShade {
+    right: 42%;
+  }
+
+  .feedShade {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 26%);
+  }
+
+  .rail {
+    right: calc(42% + 18px);
+    bottom: 28px;
+  }
+
+  .feedTop {
+    right: 42%;
+  }
+
+  .feedInfo {
+    top: 0;
+    bottom: 0;
+    left: 58%;
+    overflow-y: auto;
+    padding: 72px 32px 32px;
+    background: var(--shell);
+  }
+
+  .feedTitle {
+    font-size: 30px;
+  }
+
+  .feedPeriod {
+    font-size: 14px;
+  }
+
+  .feedDesc {
+    -webkit-line-clamp: unset;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .feedMore.btn {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .feedTitle {
+    font-size: 36px;
+  }
+
+  .feedInfo {
+    padding: 80px 48px 40px;
+  }
+}

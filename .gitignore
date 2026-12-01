@@ -8,3 +8,10 @@ dist-ssr
 .idea
 .DS_Store
 *.log
+
+# сертификаты HTTPS (mkcert) — приватные ключи не публикуются
+*.key
+*.crt
+*.pem
+# service worker режима разработки (vite-plugin-pwa)
+dev-dist

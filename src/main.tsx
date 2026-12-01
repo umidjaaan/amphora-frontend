@@ -10,6 +10,7 @@ import LoginPage from "./pages/LoginPage";
 import TilesPage from "./pages/TilesPage";
 import { ROUTES } from "./Routes";
 import { store } from "./store";
+import { registerSW } from "virtual:pwa-register";
 
 // Роутинг: четыре страницы вложены в общий каркас с нижней панелью.
 const router = createBrowserRouter([
@@ -26,7 +27,10 @@ const router = createBrowserRouter([
       { path: "*", element: <Navigate to={ROUTES.FEED} replace /> },
     ],
   },
-]);
+], {
+  // на GitHub Pages приложение открывается по адресу /amphora-frontend/
+  basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/",
+});
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -35,3 +39,9 @@ createRoot(document.getElementById("root")!).render(
     </Provider>
   </StrictMode>,
 );
+
+// PWA: регистрация service worker (сгенерирован vite-plugin-pwa).
+// Он кэширует файлы приложения, поэтому сохранённое PWA открывается без сети.
+if ("serviceWorker" in navigator) {
+  registerSW({ immediate: true });
+}
