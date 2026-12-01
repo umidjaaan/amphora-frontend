@@ -8,7 +8,6 @@ import { imageOrDefault } from "../modules/defaults";
 import {
   clearError,
   createImportCategory,
-  deleteImportCategory,
   fetchDraft,
   publishImportCategory,
 } from "../slices/importCategoriesSlice";
@@ -121,14 +120,6 @@ const AddCategoryPage: FC = () => {
           </Form.Group>
           <Button type="submit" className="formPrimary" disabled={loading}>
             Опубликовать
-          </Button>
-          <Button
-            variant="link"
-            className="formSecondary formDanger"
-            disabled={loading}
-            onClick={() => dispatch(deleteImportCategory(draft.id))}
-          >
-            Удалить черновик
           </Button>
         </Form>
       )}
