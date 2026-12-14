@@ -4,7 +4,6 @@ import { Alert, Button, Form } from "react-bootstrap";
 import { Navigate, useNavigate } from "react-router-dom";
 import { LoadingOverlay } from "../components/LoadingOverlay";
 import { useAppDispatch, useAppSelector } from "../hooks";
-import { imageOrDefault } from "../modules/defaults";
 import {
   clearError,
   createImportCategory,
@@ -93,13 +92,6 @@ const AddCategoryPage: FC = () => {
         </Form>
       ) : (
         <Form key="step2" onSubmit={handlePublish}>
-          <div className="draftCard">
-            <img src={imageOrDefault(draft.image_url)} alt={draft.title} />
-            <div>
-              <div className="draftLabel">Черновик №{draft.id}</div>
-              <div className="draftTitle">{draft.title}</div>
-            </div>
-          </div>
           <Form.Group className="mb-3" controlId="date_start">
             <Form.Label className="formLabel">Дата начала (год до н. э.)</Form.Label>
             <Form.Control className="formInput" type="date" value={dateStart} onChange={(e) => setDateStart(e.target.value)} required />
