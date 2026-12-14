@@ -4,7 +4,6 @@ import { Alert, Button, Col, Form, Row } from "react-bootstrap";
 import { Navigate, useNavigate } from "react-router-dom";
 import { LoadingOverlay } from "../components/LoadingOverlay";
 import { useAppDispatch, useAppSelector } from "../hooks";
-import { imageOrDefault } from "../modules/defaults";
 import {
   clearError,
   createImportCategory,
@@ -101,13 +100,6 @@ const AddCategoryPage: FC = () => {
         </Form>
       ) : (
         <Form key="step2" className="formWide" onSubmit={handlePublish}>
-          <div className="draftCard">
-            <img src={imageOrDefault(draft.image_url)} alt={draft.title} />
-            <div>
-              <div className="draftLabel">Черновик №{draft.id}</div>
-              <div className="draftTitle">{draft.title}</div>
-            </div>
-          </div>
           {/* даты: на телефоне друг под другом, с 768 px (md) — в одну строку */}
           <Row className="g-3 mb-3">
             <Col xs={12} md={6}>
