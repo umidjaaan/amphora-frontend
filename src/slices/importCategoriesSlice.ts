@@ -113,7 +113,7 @@ export const publishImportCategory = createAsyncThunk<
   }
 });
 
-// Удаление своей категории (или черновика).
+// Удаление своей категории.
 export const deleteImportCategory = createAsyncThunk<number, number, { rejectValue: string }>(
   "importCategories/deleteImportCategory",
   async (id, { rejectWithValue }) => {
