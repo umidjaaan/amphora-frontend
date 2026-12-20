@@ -41,6 +41,14 @@ export interface FeedItem {
   position: number; // номер услуги в ленте
   total: number; // всего услуг в ленте
   next_id: number; // ид следующей услуги
+  attributes: AttributeValue[]; // атрибуты услуги: наименование и значение (страница «Подробнее»)
+}
+
+// Значение атрибута услуги — строка вертикальной таблицы import_category_attributes
+// вместе с наименованием атрибута из таблицы attributes.
+export interface AttributeValue {
+  name: string; // наименование атрибута, например «Материал»
+  value: string; // значение у этой услуги
 }
 
 // Откуда пришли данные: с веб-сервиса или из mock-объектов.

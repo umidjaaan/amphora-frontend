@@ -107,6 +107,20 @@ const FeedPage: FC = () => {
           {item.period ?? "даты не указаны"} · автор: {item.creator.login}
         </p>
         <p className="feedDesc">{item.description}</p>
+        {/* атрибуты услуги из вертикальной таблицы: наименование и значение */}
+        {item.attributes?.length > 0 && (
+          <div className="feedAttrs">
+            <h2 className="feedAttrsTitle">Характеристики</h2>
+            <dl className="feedAttrsList">
+              {item.attributes.map((attr) => (
+                <div className="feedAttr" key={attr.name}>
+                  <dt>{attr.name}</dt>
+                  <dd>{attr.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
         <Button variant="link" className="feedMore" onClick={() => setExpanded(!expanded)}>
           {expanded ? "Свернуть" : "Ещё"}
         </Button>
