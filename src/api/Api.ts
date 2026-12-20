@@ -36,7 +36,16 @@ export interface SerializerDraftSerializer {
   video_url?: string;
 }
 
+export interface SerializerAttributeValueSerializer {
+  /** наименование атрибута */
+  name?: string;
+  /** значение у этой услуги */
+  value?: string;
+}
+
 export interface SerializerFeedSerializer {
+  /** Атрибуты услуги: наименование и значение (страница «Подробнее»). */
+  attributes?: SerializerAttributeValueSerializer[];
   creator?: SerializerUserSerializer;
   date_end?: string;
   date_start?: string;

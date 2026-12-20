@@ -219,3 +219,60 @@
     padding: 80px 48px 40px;
   }
 }
+
+/* ===== Атрибуты услуги («Характеристики») =====
+   телефон: показываются вместе с полным описанием по кнопке «Ещё»;
+   md и шире: всегда, под описанием в правой колонке. */
+.feedAttrs {
+  display: none;
+  margin: 12px 0 2px;
+}
+
+.feedInfoExpanded .feedAttrs {
+  display: block;
+}
+
+.feedAttrsTitle {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.feedAttrsList {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.feedAttr {
+  display: flex;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(232, 232, 225, 0.25);
+}
+
+.feedAttr dt {
+  flex: 0 0 44%;
+  font-weight: 400;
+  color: rgba(232, 232, 225, 0.65);
+}
+
+.feedAttr dd {
+  margin: 0;
+  color: rgba(232, 232, 225, 0.95);
+}
+
+@media (min-width: 768px) {
+  .feedAttrs {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .feedAttrsTitle {
+    font-size: 18px;
+  }
+
+  .feedAttrsList {
+    font-size: 15px;
+  }
+}

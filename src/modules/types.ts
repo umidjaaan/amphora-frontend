@@ -35,6 +35,7 @@ export interface FeedItem {
   position: number; // номер категории в ленте
   total: number; // всего категорий в ленте
   next_id: number; // ид следующей категории
+  attributes: AttributeValue[]; // атрибуты услуги: наименование и значение (страница «Подробнее»)
 }
 
 // Черновик — GET /api/import_categories/draft и ответ POST /api/import_categories.
@@ -45,6 +46,13 @@ export interface Draft {
   video_url: string | null;
   created_at: string;
   status: string;
+}
+
+// Значение атрибута услуги — строка вертикальной таблицы import_category_attributes
+// вместе с наименованием атрибута из таблицы attributes.
+export interface AttributeValue {
+  name: string; // наименование атрибута, например «Материал»
+  value: string; // значение у этой услуги
 }
 
 // Откуда пришли данные: с веб-сервиса или из mock-объектов.
